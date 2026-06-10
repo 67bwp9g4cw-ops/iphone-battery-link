@@ -3,56 +3,143 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>バッテリー設定を開く</title>
+  <title>バッテリー設定の確認方法</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
       background: #f5f5f7;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      padding: 32px 16px;
       min-height: 100vh;
     }
     .card {
       background: #fff;
       border-radius: 18px;
-      padding: 48px 40px;
-      max-width: 360px;
-      width: 90%;
-      text-align: center;
+      padding: 36px 28px;
+      max-width: 400px;
+      margin: 0 auto;
       box-shadow: 0 4px 24px rgba(0,0,0,0.08);
     }
-    .icon { font-size: 56px; margin-bottom: 16px; }
-    h1 { font-size: 22px; font-weight: 700; color: #1d1d1f; margin-bottom: 10px; }
-    p { font-size: 15px; color: #6e6e73; line-height: 1.6; margin-bottom: 32px; }
-    .btn {
-      display: inline-block;
+    .icon { font-size: 48px; text-align: center; margin-bottom: 14px; }
+    h1 { font-size: 21px; font-weight: 700; color: #1d1d1f; text-align: center; margin-bottom: 8px; }
+    .subtitle { font-size: 14px; color: #6e6e73; text-align: center; margin-bottom: 28px; line-height: 1.5; }
+
+    /* Section */
+    .section { margin-bottom: 20px; }
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #6e6e73;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+    }
+
+    /* Steps */
+    .steps {
+      background: #f5f5f7;
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid #e5e5ea;
+      font-size: 15px;
+      color: #1d1d1f;
+      line-height: 1.5;
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      background: #0071e3;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Shortcut Button */
+    .shortcut-btn {
+      display: block;
       background: #0071e3;
       color: #fff;
       text-decoration: none;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 600;
-      padding: 16px 40px;
-      border-radius: 980px;
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
     }
-    .note { font-size: 12px; color: #aeaeb2; margin-top: 20px; line-height: 1.5; }
+    .shortcut-note {
+      font-size: 12px;
+      color: #aeaeb2;
+      text-align: center;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 24px 0;
+      color: #aeaeb2;
+      font-size: 13px;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e5e5ea;
+    }
   </style>
-  <script>
-    window.onload = function() {
-      setTimeout(function() {
-        window.location.href = "App-prefs:BATTERY_USAGE";
-      }, 500);
-    };
-  </script>
 </head>
 <body>
   <div class="card">
     <div class="icon">🔋</div>
-    <h1>バッテリー設定を確認</h1>
-    <p>iPhoneの「設定 → バッテリー」を開いて、バッテリーの状態をご確認ください。</p>
-    <a class="btn" href="App-prefs:BATTERY_USAGE">バッテリー設定を開く</a>
-    <p class="note">※ iPhone（iOS）でのみ動作します。<br>自動で開かない場合はボタンをタップしてください。</p>
+    <h1>バッテリー設定を確認する</h1>
+    <p class="subtitle">iPhoneのバッテリーの状態・最大容量を<br>以下の方法でご確認いただけます</p>
+
+    <!-- Option 1: Shortcut -->
+    <div class="section">
+      <div class="section-title">⚡ 方法① ショートカットで開く（かんたん）</div>
+      <a class="shortcut-btn" href="https://www.icloud.com/shortcuts/">
+        🔗 ショートカットを追加して開く
+      </a>
+      <p class="shortcut-note">ショートカットアプリが起動します。<br>「ショートカットを追加」→「実行」でバッテリー設定が開きます。</p>
+    </div>
+
+    <div class="divider">または</div>
+
+    <!-- Option 2: Manual -->
+    <div class="section">
+      <div class="section-title">📱 方法② 設定アプリから手動で開く</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>ホーム画面の「<strong>設定</strong>」アプリをタップ</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>下にスクロールして「<strong>バッテリー</strong>」をタップ</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>「<strong>バッテリーの状態と充電</strong>」で最大容量を確認</div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </body>
 </html>
