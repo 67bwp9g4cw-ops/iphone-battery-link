@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>バッテリー設定を開く</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      background: #f5f5f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 48px 40px;
+      max-width: 360px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+    .icon { font-size: 56px; margin-bottom: 16px; }
+    h1 { font-size: 22px; font-weight: 700; color: #1d1d1f; margin-bottom: 10px; }
+    p { font-size: 15px; color: #6e6e73; line-height: 1.6; margin-bottom: 32px; }
+    .btn {
+      display: inline-block;
+      background: #0071e3;
+      color: #fff;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 600;
+      padding: 16px 40px;
+      border-radius: 980px;
+    }
+    .note { font-size: 12px; color: #aeaeb2; margin-top: 20px; line-height: 1.5; }
+  </style>
+  <script>
+    window.onload = function() {
+      setTimeout(function() {
+        window.location.href = "App-prefs:BATTERY_USAGE";
+      }, 500);
+    };
+  </script>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">🔋</div>
+    <h1>バッテリー設定を確認</h1>
+    <p>iPhoneの「設定 → バッテリー」を開いて、バッテリーの状態をご確認ください。</p>
+    <a class="btn" href="App-prefs:BATTERY_USAGE">バッテリー設定を開く</a>
+    <p class="note">※ iPhone（iOS）でのみ動作します。<br>自動で開かない場合はボタンをタップしてください。</p>
+  </div>
+</body>
+</html>
